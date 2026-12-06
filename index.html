@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-i Graphics Gallery</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#f5f5f5;
+color:#222
+}
+
+header{
+background:#fff;
+position:sticky;
+top:0;
+z-index:50;
+box-shadow:0 2px 10px #0002
+}
+
+.top{
+background:#111;
+color:#fff;
+text-align:center;
+padding:8px;
+font-size:13px
+}
+
+.nav{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px;
+max-width:1200px;
+margin:auto
+}
+
+.logo{
+font-size:22px;
+font-weight:900;
+color:#e11;
+white-space:nowrap
+}
+
+.search{
+flex:1;
+padding:12px;
+border:1px solid #ddd;
+border-radius:7px;
+font-size:15px
+}
+
+.cartBtn,.payBtn,.orderBtn{
+border:0;
+border-radius:7px;
+padding:11px 14px;
+font-weight:700;
+cursor:pointer
+}
+
+.cartBtn{
+background:#e11;
+color:#fff
+}
+
+.payBtn{
+background:#0b8f4d;
+color:#fff
+}
+
+.orderBtn{
+background:#111;
+color:#fff;
+width:100%
+}
+
+.hero{
+background:linear-gradient(135deg,#111,#e11);
+color:#fff;
+padding:45px 16px;
+text-align:center
+}
+
+.hero h1{
+font-size:40px;
+margin:5px 0
+}
+
+.hero p{
+font-size:17px;
+line-height:1.6;
+max-width:750px;
+margin:12px auto 20px
+}
+
+.hero .tag{
+font-size:20px;
+font-weight:900;
+margin-bottom:18px
+}
+
+.categories{
+display:flex;
+gap:8px;
+overflow:auto;
+padding:14px;
+max-width:1200px;
+margin:auto
+}
+
+.cat{
+border:1px solid #ddd;
+background:#fff;
+border-radius:20px;
+padding:9px 15px;
+white-space:nowrap;
+cursor:pointer
+}
+
+.cat.active{
+background:#e11;
+color:#fff;
+border-color:#e11
+}
+
+.wrap{
+max-width:1200px;
+margin:auto;
+padding:0 14px 40px
+}
+
+.about{
+background:#fff;
+padding:22px;
+border-radius:12px;
+margin:20px 0;
+box-shadow:0 2px 10px #0001;
+line-height:1.7
+}
+
+.about h2{
+color:#e11;
+margin-top:0
+}
+
+.sectionTitle{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:20px 0 12px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px
+}
+
+.card{
+background:#fff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px #00000015;
+transition:.2s
+}
+
+.card:hover{
+transform:translateY(-3px)
+}
+
+.card img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+background:#eee;
+display:block
+}
+
+.info{
+padding:11px
+}
+
+.name{
+font-weight:800;
+font-size:15px;
+min-height:38px
+}
+
+.price{
+font-size:17px;
+font-weight:800;
+margin:7px 0;
+color:#e11
+}
+
+.small{
+font-size:12px;
+color:#777
+}
+
+.card button{
+margin-top:8px
+}
+
+footer{
+background:#111;
+color:#fff;
+padding:35px 15px;
+text-align:center
+}
+
+footer a{
+color:#25d366;
+text-decoration:none;
+font-weight:bold
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#0009;
+z-index:100;
+align-items:center;
+justify-content:center;
+padding:15px
+}
+
+.box{
+background:#fff;
+border-radius:12px;
+max-width:520px;
+width:100%;
+max-height:90vh;
+overflow:auto;
+padding:20px;
+position:relative
+}
+
+.close{
+position:absolute;
+right:15px;
+top:10px;
+font-size:28px;
+cursor:pointer
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:10px 0;
+border-bottom:1px solid #eee
+}
+
+.total{
+font-size:20px;
+font-weight:800;
+margin:15px 0
+}
+
+.account{
+background:#f1f8f4;
+padding:15px;
+border-radius:10px;
+margin:12px 0
+}
+
+.account b{
+display:block;
+margin:5px 0
+}
+
+.copy{
+background:#111;
+color:#fff;
+border:0;
+padding:7px 10px;
+border-radius:5px;
+cursor:pointer
+}
+
+.status{
+padding:10px;
+border-radius:7px;
+background:#fff5d6;
+margin:10px 0;
+font-weight:700
+}
+
+@media(max-width:850px){
+.grid{
+grid-template-columns:repeat(3,1fr)
+}
+}
+
+@media(max-width:600px){
+
+.logo{
+font-size:18px
+}
+
+.nav{
+flex-wrap:wrap
+}
+
+.search{
+order:3;
+flex-basis:100%
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+
+.hero h1{
+font-size:28px
+}
+
+.hero p{
+font-size:14px
+}
+
+.hero .tag{
+font-size:17px
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="top">
+Fast Service • Quality Printing • Branding • Customization
+</div>
+
+<div class="nav">
+
+<div class="logo">
+E-i Graphics
+</div>
+
+<input
+id="search"
+class="search"
+placeholder="Search our services..."
+>
+
+<button class="cartBtn" onclick="openCart()">
+🛒 Cart (<span id="cartCount">0</span>)
+</button>
+
+</div>
+</header>
+
+
+<section class="hero">
+
+<h1>E-i Graphics Gallery</h1>
+
+<div class="tag">
+WE DESIGN • WE PRINT • WE BRAND
+</div>
+
+<p>
+Welcome to E-i Graphics Gallery — your trusted place for
+creative graphic design, quality printing, branding and
+customization. We turn your ideas into beautiful,
+professional and memorable designs.
+</p>
+
+<button class="payBtn" onclick="openPayment()">
+💳 Pay / Order
+</button>
+
+</section>
+
+
+<div class="categories" id="categories"></div>
+
+
+<main class="wrap">
+
+<section class="about">
+
+<h2>Welcome to E-i Graphics Gallery</h2>
+
+<p>
+At E-i Graphics Gallery, we specialize in graphic design,
+printing, branding and customization for businesses,
+schools, churches, organizations, events and individuals.
+</p>
+
+<p>
+From your first design idea to the finished printed product,
+we help you create something professional, attractive and
+unique.
+</p>
+
+<strong>
+We Design • We Print • We Brand
+</strong>
+
+</section>
+
+
+<div class="sectionTitle">
+
+<h2>Our Services</h2>
+
+<span id="resultCount"></span>
+
+</div>
+
+
+<div class="grid" id="products"></div>
+
+</main>
+
+
+<footer>
+
+<h2>E-i Graphics Gallery</h2>
+
+<p>
+We Design • We Print • We Brand
+</p>
+
+<p>
+Customer Care WhatsApp:
+<a href="https://wa.me/2349066506279">
+09066506279
+</a>
+</p>
+
+<p>
+Orders & Payment:
+<a href="https://wa.me/2349110030336">
++234 911 003 0336
+</a>
+</p>
+
+<p>© 2026 E-i Graphics Gallery</p>
+
+</footer>
+
+
+<!-- CART -->
+
+<div class="modal" id="cartModal">
+
+<div class="box">
+
+<span class="close"
+onclick="closeModal('cartModal')">
+×
+</span>
+
+<h2>🛒 Your Selected Services</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: ₦<span id="cartTotal">0</span>
+</div>
+
+<button
+class="orderBtn"
+onclick="orderCart()">
+
+Order on WhatsApp
+
+</button>
+
+<br><br>
+
+<button
+class="payBtn"
+style="width:100%"
+onclick="openPayment()">
+
+Proceed to Payment
+
+</button>
+
+</div>
+</div>
+
+
+<!-- PAYMENT -->
+
+<div class="modal" id="paymentModal">
+
+<div class="box">
+
+<span class="close"
+onclick="closeModal('paymentModal')">
+×
+</span>
+
+<h2>💳 OPay Payment</h2>
+
+<p>
+Transfer the exact amount and then tap
+<b>I've Paid</b>.
+</p>
+
+<div class="account">
+
+<b>Bank: OPay</b>
+
+<b>Account Number: 9110030336</b>
+
+<b>Account Name: Emmanuel Nweke Ifesinachi</b>
+
+<button
+class="copy"
+onclick="copyAccount()">
+
+Copy Account Number
+
+</button>
+
+</div>
+
+<div class="status" id="paymentStatus">
+Payment status: Awaiting transfer
+</div>
+
+<button
+class="payBtn"
+style="width:100%"
+onclick="iHavePaid()">
+
+I've Paid — Send Confirmation
+
+</button>
+
+<p class="small">
+Payment must be confirmed by the seller before an
+order is considered successfully paid.
+</p>
+
+</div>
+</div>
+
+
+<script>
+
+/* SERVICES */
+
+const products = [
+
+{
+name:"Graphic Design",
+category:"Graphics Design",
+price:1500,
+image:"pm_1792618426489_cmp.jpg"
+},
+{
+name:"Poster per 1",
+category:"Printing",
+price:300,
+image:"poster.jpeg"
+},
+{
+name:"Poster per 50",
+category:"Printing",
+price:18000,
+image:"https://images.unsplash.com/photo-1558655146-d09347e92766"
+},
+
+/* NO.2 BUSINESS CARD */
+
+{
+name:"50 Business Cards",
+category:"Printing",
+price:8000,
+image:"business card.jpeg"
+},
+
+/* STAMPS */
+
+{
+name:"Hand Carve Stamps",
+category:"Stamps",
+price:6000,
+image:"hand carve.jpeg"
+},
+{
+name:"Machine Carve Stamps",
+category:"Stamps",
+price:16000,
+image:"machine carve.jpg"
+},
+{
+name:"Date Stamp",
+category:"Stamps",
+price:20000,
+image:"date stamp.jpeg"
+},
+{
+name:"Seal Stamps",
+category:"Stamps",
+price:22000,
+image:"Company seal.jpeg"
+},
+{
+name:"Sticker per 50",
+category:"Stickers",
+price:10000,
+image:"sticker.jpg"
+},
+
+/* AWARD */
+
+{
+name:"wooden Award",
+category:"Awards",
+price:7000,
+image:"Wooden award.jpeg"
+},
+{
+name:"Glass Award",
+category:"Glass Awards",
+price:15000,
+image:"Glass award.jpeg"
+},
+{
+name:"Banner 2 by 3",
+category:"Banners",
+price:4000,
+image:"banner 1.jpeg"
+},
+{
+name:"Banner 3 by 4",
+category:"Banners",
+price:6000,
+image:"banner 3.jpg"
+},
+{
+name:"Banner 6 by 5",
+category:"Banners",
+price:13000,
+image:"banner 2.jpeg"
+},
+{
+name:"Roll Up Stand Banner",
+category:"Banners",
+price:55000,
+image:"Roll up banner.jpeg"
+},
+
+{
+name:"Jotters Light Cover per 1",
+category:"Stationery",
+price:900,
+image:"jotter.jpg"
+},
+{
+name:"Jotters Light Cover per 20",
+category:"Stationery",
+price:18000,
+image:"jotter.jpg"
+},
+{
+name:"Jotters Light Cover per 50",
+category:"Stationery",
+price:45000,
+image:"jotter.jpg"
+},
+{
+name:"Jotters Thick Cover per 1",
+category:"Stationery",
+price:1300,
+image:"jotter.jpg"
+},
+{
+name:"Jotters Thick Cover per 50",
+category:"Stationery",
+price:65000,
+image:"jotter.jpg"
+},
+{
+name:"Name Tags per 1",
+category:"Tags & Badges",
+price:2500,
+image:"name tags.jpeg"
+},
+
+/* NO.1 SCHOOL BADGES */
+
+{
+name:"School Badges per 100",
+category:"Tags & Badges",
+price:15000,
+image:"school badge.jpeg"
+},
+
+{
+name:"Paper Bags Per 1",
+category:"Packaging",
+price:1600,
+image:"pm_1792618418495_cmp.jpg"
+},
+
+/* NO.3 NYLON BAGS */
+
+{
+name:"Nylon Bags per 100",
+category:"Packaging",
+price:40000,
+image:"nylon bag.png"
+},
+
+{
+name:"Frames a4 size per 1",
+category:"Frames",
+price:9000,
+image:"Frame 1.jpeg"
+},
+{
+name:"Frames a3 size per 1",
+category:"Frames",
+price:15000,
+image:"Frame 2.jpeg"
+},
+{
+name:"Frameless size per 1",
+category:"Frames",
+price:18000,
+image:"frameless size.jpg"
+},
+{
+name:"Glass Frames per 1",
+category:"Frames",
+price:15000,
+image:"Frame 3.jpeg"
+},
+{
+name:"Customised Cups / Mugs",
+category:"Customization",
+price:4000,
+image:"https://images.unsplash.com/photo-1577937927133-66ef06acdf18"
+},
+
+{
+name:"Customised Plates",
+category:"Customization",
+price:5000,
+image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0"
+},
+
+{
+name:"Customised T-Shirts",
+category:"Customization",
+price:7000,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+},
+
+{
+name:"Logo Design",
+category:"Graphic Design",
+price:600,
+image:"pm_1792618460126_cmp.jpg"
+},
+
+{
+name:"Branding Package",
+category:"Branding",
+price:10000,
+image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72"
+}
+
+];
+
+
+let cart=[];
+
+let currentCategory="All";
+
+
+const cats=[
+"All",
+"Graphic Design",
+"Printing",
+"Office Printing",
+"Stickers",
+"Awards",
+"Banners",
+"Stationery",
+"Tags & Badges",
+"Packaging",
+"Frames",
+"Customization",
+"Branding"
+];
+
+
+const catBox=
+document.getElementById("categories");
+
+
+cats.forEach(c=>{
+
+const b=document.createElement("button");
+
+b.className=
+"cat"+(c==="All"?" active":"");
+
+b.textContent=c;
+
+b.onclick=()=>{
+
+currentCategory=c;
+
+document
+.querySelectorAll(".cat")
+.forEach(x=>
+x.classList.remove("active")
+);
+
+b.classList.add("active");
+
+render();
+
+};
+
+catBox.appendChild(b);
+
+});
+
+
+function naira(n){
+
+return n.toLocaleString("en-NG");
+
+}
+
+
+function render(){
+
+const q=
+document.getElementById("search")
+.value
+.toLowerCase();
+
+
+const list=products.filter(p=>
+
+(currentCategory==="All"||
+p.category===currentCategory)
+
+&&
+
+(
+p.name.toLowerCase().includes(q)||
+p.category.toLowerCase().includes(q)
+)
+
+);
+
+
+document.getElementById("resultCount")
+.textContent=
+list.length+" services";
+
+
+document.getElementById("products")
+.innerHTML=list.map(p=>{
+
+const index=products.indexOf(p);
+
+return `
+
+<article class="card">
+
+<img
+src="${encodeURI('./' + p.image)}"
+alt="${p.name}"
+loading="lazy"
+onerror="this.style.display='none'"
+>
+
+<div class="info">
+
+<div class="name">
+${p.name}
+</div>
+
+<div class="small">
+${p.category}
+</div>
+
+<div class="price">
+₦${naira(p.price)}
+</div>
+
+<button
+class="orderBtn"
+onclick="addToCart(${index})">
+
+Add to Cart
+
+</button>
+
+</div>
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+
+document
+.getElementById("search")
+.addEventListener(
+"input",
+render
+);
+
+
+function addToCart(i){
+
+cart.push(products[i]);
+
+updateCart();
+
+alert(
+products[i].name+
+" added to cart."
+);
+
+}
+
+
+function updateCart(){
+
+document.getElementById("cartCount")
+.textContent=cart.length;
+
+}
+
+
+function openCart(){
+
+renderCart();
+
+document.getElementById("cartModal")
+.style.display="flex";
+
+}
+
+
+function renderCart(){
+
+const box=
+document.getElementById("cartItems");
+
+
+if(!cart.length){
+
+box.innerHTML=
+"<p>Your cart is empty.</p>";
+
+document.getElementById("cartTotal")
+.textContent="0";
+
+return;
+
+}
+
+
+box.innerHTML=
+cart.map((p,i)=>`
+
+<div class="row">
+
+<span>
+${p.name}
+</span>
+
+<b>
+
+₦${naira(p.price)}
+
+<button
+class="copy"
+onclick="removeItem(${i})">
+
+×
+
+</button>
+
+</b>
+
+</div>
+
+`).join("");
+
+
+document.getElementById("cartTotal")
+.textContent=
+naira(
+cart.reduce(
+(s,p)=>s+p.price,
+0
+)
+);
+
+}
+
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+updateCart();
+
+renderCart();
+
+}
+
+
+function closeModal(id){
+
+document.getElementById(id)
+.style.display="none";
+
+}
+
+
+function orderCart(){
+
+if(!cart.length){
+
+alert("Your cart is empty.");
+
+return;
+
+}
+
+
+const total=
+cart.reduce(
+(s,p)=>s+p.price,
+0
+);
+
+
+const lines=
+cart.map(
+(p,i)=>
+`${i+1}. ${p.name} - ₦${naira(p.price)}`
+)
+.join("\n");
+
+
+const msg=
+`Hello E-i Graphics Gallery.
+
+I want to order these services:
+
+${lines}
+
+Total: ₦${naira(total)}
+
+Please confirm my order.`;
+
+
+window.open(
+"https://wa.me/2349110030336?text="+
+encodeURIComponent(msg),
+"_blank"
+);
+
+}
+
+
+function openPayment(){
+
+closeModal("cartModal");
+
+document.getElementById("paymentModal")
+.style.display="flex";
+
+document.getElementById("paymentStatus")
+.textContent=
+"Payment status: Awaiting transfer";
+
+}
+
+
+function copyAccount(){
+
+if(navigator.clipboard){
+
+navigator.clipboard
+.writeText("9110030336")
+.then(()=>{
+
+alert(
+"OPay account number copied."
+);
+
+});
+
+}else{
+
+alert(
+"OPay Account Number: 9110030336"
+);
+
+}
+
+}
+
+
+function iHavePaid(){
+
+const total=
+cart.reduce(
+(s,p)=>s+p.price,
+0
+);
+
+
+const lines=cart.length
+
+?
+
+cart.map(
+(p,i)=>
+`${i+1}. ${p.name} - ₦${naira(p.price)}`
+)
+.join("\n")
+
+:
+
+"Service details will be provided on WhatsApp.";
+
+
+const msg=
+`Hello E-i Graphics Gallery.
+
+I have made payment to OPay account 9110030336.
+
+${lines}
+
+Total: ₦${naira(total)}
+
+Please confirm my payment.`;
+
+
+document.getElementById("paymentStatus")
+.textContent=
+"Payment submitted — awaiting confirmation";
+
+
+window.open(
+"https://wa.me/2349110030336?text="+
+encodeURIComponent(msg),
+"_blank"
+);
+
+}
+
+
+render();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
